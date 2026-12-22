@@ -15,6 +15,10 @@ Pushing that commit to main publishes the release and creates the tag.
 
 ## [Unreleased]
 
+### Changed
+
+- Bubble Tea, the library that draws the menu, updated from 2.1.3 to 2.3.0.
+
 ## [1.0.1] - 2026-11-25
 
 ### Changed
