@@ -25,7 +25,7 @@ permissions: {}
 
 env:
   # The just release the recipes are run with: https://just.systems
-  JUST_VERSION: "1.59.0"
+  JUST_VERSION: "1.60.0"
 
 # One run at a time per branch, so two pushes cannot release the same
 # version twice. A newer push to a pull request replaces the older run.
