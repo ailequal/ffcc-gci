@@ -269,7 +269,7 @@ against a real PAL save, put one at `testdata/pal.gci` (git-ignored).
 | `internal/itemdb` | Item IDs, names and the game's own description of each item. |
 | `docs` | The guide, the usage reference and the save format notes. |
 | `scripts` | The release build and the changelog reader used by the workflow. |
-| `.github` | The CI and release workflow, and the dependency update settings. |
+| `.github` | The CI and release workflow. |
 
 A new edit needs three things before it is added: the code in the
 decompilation that shows the game accepts it, a fixed range in

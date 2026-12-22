@@ -136,7 +136,7 @@ tidy:
     go mod tidy
     git diff --exit-code -- go.mod go.sum
 
-# Dependabot proposes these updates every week; this is the same list on demand.
+# Nothing proposes these updates on its own: this lists them on demand.
 # The braces are doubled because single ones are just's own.
 
 # List the direct dependencies that have a newer release
