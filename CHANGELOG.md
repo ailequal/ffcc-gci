@@ -15,6 +15,10 @@ Pushing that commit to main publishes the release and creates the tag.
 
 ## [Unreleased]
 
+### Changed
+
+- Go 1.27.5 required to build from source, up from 1.27.4; the release archives are built with it.
+
 ## [1.0.2] - 2026-12-22
 
 ### Changed
