@@ -12,6 +12,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"charm.land/lipgloss/v2"
 )
 
 // The tests in this file run the built program in a real terminal and
@@ -119,13 +121,40 @@ func (s *screen) tmux(args ...string) string {
 	return string(out)
 }
 
-// text returns what the terminal shows, without the spaces at the ends
-// of its lines.
+// tabStop is the distance between the tab stops of the terminal. The
+// terminal is 160 columns wide, a multiple of it, so the stops of a line
+// that tmux joined from wrapped ones stay where they are.
+const tabStop = 8
+
+// expandTabs replaces every tab in line with the spaces up to the next tab
+// stop. The program may move the cursor over blank columns with a tab, and
+// some tmux releases then report a tab where the screen shows spaces.
+func expandTabs(line string) string {
+	if !strings.Contains(line, "\t") {
+		return line
+	}
+	var b strings.Builder
+	column := 0
+	parts := strings.Split(line, "\t")
+	for i, part := range parts {
+		b.WriteString(part)
+		column += lipgloss.Width(part)
+		if i < len(parts)-1 {
+			spaces := tabStop - column%tabStop
+			b.WriteString(strings.Repeat(" ", spaces))
+			column += spaces
+		}
+	}
+	return b.String()
+}
+
+// text returns what the terminal shows, with spaces in place of tabs and
+// without the spaces at the ends of its lines.
 func (s *screen) text() string {
 	s.t.Helper()
 	lines := strings.Split(s.tmux("capture-pane", "-p", "-J"), "\n")
 	for i, line := range lines {
-		lines[i] = strings.TrimRight(line, " ")
+		lines[i] = strings.TrimRight(expandTabs(line), " ")
 	}
 	return strings.TrimRight(strings.Join(lines, "\n"), "\n")
 }
