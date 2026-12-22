@@ -17,6 +17,7 @@ Pushing that commit to main publishes the release and creates the tag.
 
 ### Changed
 
+- Bubble Tea, the library that draws the menu, updated from 2.3.0 to 2.4.1.
 - Go 1.27.5 required to build from source, up from 1.27.4; the release archives are built with it.
 
 ## [1.0.2] - 2026-12-22
